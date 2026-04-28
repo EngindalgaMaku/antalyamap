@@ -1,0 +1,31 @@
+ANTALYA HARİTA - MOBİL ERİŞİM BİLGİLERİ
+
+========================================
+
+📱 TELEFONADAN BAĞLANMA:
+
+Adres: http://172.20.10.3:5173
+
+1. Telefon ve bilgisayar aynı Wi-Fi ağında olmalı
+2. Yukarıdaki adresi telefon tarayıcısına yazın
+3. Harita uygulaması açılacak
+
+========================================
+
+🔧 GEREKLİ AYARLAR:
+
+Eğer bağlanamıyorsanız:
+1. Windows Güvenlik Duvarı'nda 5173 portunu açın
+2. Antivirüs yazılımının bağlantıyı engellemediğini kontrol edin
+3. Ağ ayarlarınızı kontrol edin
+
+========================================
+
+📋 HIZLI ERİŞİM:
+- Bilgisayar: http://localhost:5173
+- Telefon/Tablet: http://172.20.10.3:5173
+
+========================================
+
+Not: IP adresi değişirse, komut satırında "ipconfig" yazarak
+yeni IPv4 adresini öğrenip telefon adresini güncelleyin.

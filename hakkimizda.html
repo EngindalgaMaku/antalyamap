@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antalya Harita - Hakkımızda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .about-page {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                linear-gradient(0deg, rgba(2, 6, 23, 0.55), rgba(2, 6, 23, 0.55)),
+                url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=60');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .about-topbar {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: slideDown 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .about-screen {
+            min-height: 100vh;
+            padding: 20px 20px 36px;
+            position: relative;
+        }
+
+        .about-subtitle {
+            margin: 18px auto 22px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 20px;
+            letter-spacing: 0.2px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+        }
+
+        .about-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-topbar-center {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.95);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+            font-size: 30px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .about-topbar-center span {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            opacity: 0.9;
+            letter-spacing: 0;
+        }
+
+        .about-topbar-right {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.95);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 700;
+            line-height: 1;
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .about-pill:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 153, 0, 0.55);
+        }
+
+        .about-pill.primary {
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.9), rgba(255, 107, 0, 0.86));
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 16px 50px rgba(255, 122, 0, 0.35);
+        }
+
+        .about-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.95);
+            text-decoration: none;
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .about-icon-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 153, 0, 0.55);
+        }
+
+        .about-subtitle {
+            margin: 18px auto 22px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 20px;
+            letter-spacing: 0.2px;
+        }
+
+        .about-subtitle::before,
+        .about-subtitle::after {
+            content: '';
+            display: inline-block;
+            width: 46px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.45);
+            vertical-align: middle;
+            margin: 0 12px;
+        }
+
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+        }
+
+        .about-grid-bottom {
+            max-width: 1200px;
+            margin: 18px auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.2fr;
+            gap: 18px;
+        }
+
+        .glass-card {
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3),
+                        0 0 40px rgba(255, 153, 0, 0.15);
+            border-color: rgba(255, 153, 0, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .about-grid .glass-card:nth-child(1) { animation-delay: 0.1s; }
+        .about-grid .glass-card:nth-child(2) { animation-delay: 0.2s; }
+        .about-grid-bottom .glass-card:nth-child(1) { animation-delay: 0.3s; }
+        .about-grid-bottom .glass-card:nth-child(2) { animation-delay: 0.4s; }
+        .about-grid-bottom .glass-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .glass-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .glass-card-header .badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.95), rgba(255, 107, 0, 0.92));
+            box-shadow: 0 14px 45px rgba(255, 122, 0, 0.34);
+            color: white;
+            flex: 0 0 auto;
+        }
+
+        .glass-card-header h3 {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 18px;
+            letter-spacing: 0.2px;
+        }
+
+        .glass-card-body {
+            padding: 16px;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .checklist {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .checklist i {
+            margin-top: 2px;
+            color: rgba(255, 190, 82, 0.95);
+        }
+
+        .tech-tiles {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .tech-tile {
+            border-radius: 16px;
+            padding: 18px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.95);
+            min-height: 72px;
+        }
+
+        .tech-tile i {
+            font-size: 32px;
+        }
+
+        .makers {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .maker-card {
+            border-radius: 18px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+            text-align: center;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        background 0.3s ease,
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .maker-card:hover {
+            transform: translateY(-3px) scale(1.03);
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 153, 0, 0.3);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25),
+                        0 0 25px rgba(255, 153, 0, 0.1);
+        }
+
+        .maker-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .maker-avatar i {
+            font-size: 26px;
+            color: rgba(255, 255, 255, 0.95);
+            filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.22));
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        color 0.3s ease;
+        }
+
+        .maker-card:hover .maker-avatar i {
+            transform: scale(1.1) rotate(5deg);
+            color: rgba(255, 153, 0, 0.95);
+        }
+
+        .maker-card h4 {
+            margin: 0;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.95);
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .maker-card p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            opacity: 0.88;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .about-footer {
+            max-width: 1200px;
+            margin: 18px auto 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 12px;
+            padding: 8px 12px;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        @media (max-width: 980px) {
+            .about-topbar {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 10px;
+            }
+
+            .about-topbar-right {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid-bottom {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .makers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="about-page">
+    <!-- Hakkımızda Ekranı -->
+    <div id="about-screen" class="about-screen">
+        <header class="about-topbar" aria-label="Hakkımızda">
+            <div class="about-topbar-left">
+                <button type="button" class="about-pill primary" onclick="navigateWithLoading('index.html', 'Harita')">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    Haritaya Dön
+                </button>
+            </div>
+            <div class="about-topbar-center">
+                ANTALYA HARİTA
+            </div>
+            <div class="about-topbar-right">
+                <a class="about-pill" href="home.html">
+                    <i class="fas fa-circle-info" aria-hidden="true"></i>
+                    Anasayfa
+                </a>
+                <a class="about-icon-btn" href="#" aria-label="Facebook">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                </a>
+                <a class="about-icon-btn" href="#" aria-label="Twitter">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+                <a class="about-icon-btn" href="#" aria-label="Instagram">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="about-subtitle">Proje ve Geliştirici Bilgileri</div>
+
+        <main>
+            <section class="about-grid" aria-label="Proje">
+                <div class="glass-card">
+                    <div class="glass-card-header">
+                        <div class="badge"><i class="fas fa-project-diagram" aria-hidden="true"></i></div>
+                        <h3>Proje Hakkında</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        <p><strong>Antalya Harita</strong>, Antalya ilinin turistik ve kültürel zenginliklerini dijital platformda kullanıcılarla buluşturan yenilikçi bir web uygulamasıdır.</p>
+                        <p>Bu proje Antalya'yı ziyaret eden yerli ve yabancı turistlerin şehri daha kolay keşfetmelerini sağlamak amacıyla geliştirilmiştir. Kullanıcılar harita üzerinden ilçeleri seçebilir, farklı kategorilerdeki yerleri keşfedebilir ve detaylı bilgilere ulaşabilirler.</p>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="glass-card-header">
+                        <div class="badge"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                        <h3>Hızlı Bilgi</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        <div class="info-grid">
+                            <div><strong>Versiyon:</strong> 1.0.0</div>
+                            <div><strong>Güncelleme:</strong> Mart 2026</div>
+                            <div><strong>Lisans:</strong> MIT</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-grid-bottom" aria-label="Detaylar">
+                <div class="glass-card">
+                    <div class="glass-card-header">
+                        <div class="badge"><i class="fas fa-bullseye" aria-hidden="true"></i></div>
+                        <h3>Proje Amacı</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        <ul class="checklist">
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Antalya'nın turistik potansiyelini dijital ortamda sergilemek</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Ziyaretçilerin şehri daha verimli keşfetmelerini sağlamak</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Yerel kültürü ve tarihi mirası tanıtmak</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Kullanıcı dostu arayüz ile kolay kullanım sağlamak</span></li>
+                            <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Güncel ve doğru bilgi sunumu yapmak</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="glass-card-header">
+                        <div class="badge"><i class="fas fa-code" aria-hidden="true"></i></div>
+                        <h3>Teknolojiler</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        <div class="makers">
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fab fa-html5" aria-hidden="true"></i></div>
+                                <h4>HTML5</h4>
+                                <p>Modern yapı</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fab fa-css3-alt" aria-hidden="true"></i></div>
+                                <h4>CSS3</h4>
+                                <p>Tasarım ve animasyon</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fab fa-js" aria-hidden="true"></i></div>
+                                <h4>JavaScript</h4>
+                                <p>İnteraktif özellikler</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-map" aria-hidden="true"></i></div>
+                                <h4>Leaflet.js</h4>
+                                <p>Harita motoru</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></div>
+                                <h4>AI API</h4>
+                                <p>Yapay zeka</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-globe" aria-hidden="true"></i></div>
+                                <h4>Web</h4>
+                                <p>Genel teknoloji</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="glass-card-header">
+                        <div class="badge"><i class="fas fa-people-group" aria-hidden="true"></i></div>
+                        <h3>Yapımcılar</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        <div class="makers">
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-chalkboard-user" aria-hidden="true"></i></div>
+                                <h4>Mehtap Yekbun Karagöz</h4>
+                                <p>Proje Danışmanı<br>Öğretmen</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-chalkboard-user" aria-hidden="true"></i></div>
+                                <h4>Orçun Anıl Göl</h4>
+                                <p>Proje Danışmanı<br>Öğretmen</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                                <h4>Yiğit Şahin Yerli</h4>
+                                <p>Geliştirici</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                                <h4>Emre Baskaya</h4>
+                                <p>Geliştirici</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-pen-nib" aria-hidden="true"></i></div>
+                                <h4>Büşra Ateş</h4>
+                                <p>Tasarımcı</p>
+                            </div>
+                            <div class="maker-card">
+                                <div class="maker-avatar"><i class="fas fa-bullhorn" aria-hidden="true"></i></div>
+                                <h4>Süleyman Deveci</h4>
+                                <p>Tanıtımcı</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="about-footer"> 2026 Antalya Map Tüm hakları saklıdır. Antalya'yı keşfedin, deneyimleyin ve keyfini çıkarın.</div>
+        </main>
+    </div>
+
+    <div id="loading" class="loading hide">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+        </div>
+        <p>Yükleniyor...</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const titles = document.querySelectorAll('.maker-card h4');
+            titles.forEach((el) => {
+                const min = 8;
+                let size = 11;
+
+                el.style.fontSize = size + 'px';
+                while (el.scrollWidth > el.clientWidth && size > min) {
+                    size -= 1;
+                    el.style.fontSize = size + 'px';
+                }
+            });
+        });
+    </script>
+    <script>
+        // Sayfa yükleme fonksiyonu
+        function navigateWithLoading(url, pageName) {
+            const loadingEl = document.getElementById('loading');
+            const loadingText = loadingEl ? loadingEl.querySelector('p') : null;
+
+            if (pageName && loadingText) {
+                loadingText.textContent = `${pageName} yükleniyor...`;
+            } else if (loadingText) {
+                // Varsayılan metinler
+                if (url.includes('index.html')) {
+                    loadingText.textContent = 'Harita yükleniyor...';
+                } else if (url.includes('home.html')) {
+                    loadingText.textContent = 'Anasayfa yükleniyor...';
+                } else {
+                    loadingText.textContent = 'Yükleniyor...';
+                }
+            }
+
+            if (loadingEl) {
+                loadingEl.classList.remove('hide');
+            }
+            setTimeout(() => {
+                window.location.href = url;
+            }, 200);
+        }
+
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a');
+            if (!link) return;
+
+            const href = link.getAttribute('href');
+            if (!href) return;
+            if (href.startsWith('#')) return;
+            if (link.target && link.target !== '_self') return;
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            e.preventDefault();
+            navigateWithLoading(href);
+        });
+    </script>
+
+    <script>
+        (function() {
+            const block = (e) => {
+                e.preventDefault();
+                return false;
+            };
+
+            document.addEventListener('contextmenu', block, { capture: true });
+            document.addEventListener('copy', block, { capture: true });
+            document.addEventListener('cut', block, { capture: true });
+            document.addEventListener('paste', block, { capture: true });
+            document.addEventListener('dragstart', block, { capture: true });
+            document.addEventListener('selectstart', block, { capture: true });
+
+            document.addEventListener('keydown', function(e) {
+                const key = (e.key || '').toLowerCase();
+                const combo = e.ctrlKey || e.metaKey;
+
+                if (combo && ['c', 'x', 'v', 'a', 's', 'p', 'u'].includes(key)) {
+                    e.preventDefault();
+                    return false;
+                }
+
+                if (key === 'f12') {
+                    e.preventDefault();
+                    return false;
+                }
+            }, { capture: true });
+        })();
+    </script>
+</body>
+</html>
